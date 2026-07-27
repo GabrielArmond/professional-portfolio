@@ -13,6 +13,7 @@ const ACCENT_HEX = {
   emerald:'#10b981',
   violet: '#8b5cf6',
   cyan:   '#06b6d4',
+  teal:   '#14b8a6',
 };
 
 // -------- Generic placeholder for projects without live demo --------
@@ -78,7 +79,7 @@ function ProjectThumb({ project }) {
 }
 
 function projectHref(p) {
-  if (p.id === 'elitmetrics') return p.links.demo;
+  if (p.links.demo && p.links.demo !== '#') return p.links.demo;
   return p.links.code;
 }
 
@@ -213,7 +214,7 @@ function Project3D({ p, t, lang }) {
 
 // ---------- MAIN section ----------
 function Projects({ t, lang, layout, setLayout }) {
-  const featured = PROJECTS.find((p) => p.featured);
+  const featuredList = PROJECTS.filter((p) => p.featured);
   const rest = PROJECTS.filter((p) => !p.featured);
   return (
     <Section id="projects" kicker={t.projects.eyebrow}>
@@ -256,9 +257,11 @@ function Projects({ t, lang, layout, setLayout }) {
       {layout === 'grid' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Featured BIG */}
-          <Reveal className="lg:col-span-12">
-            <ProjectCardBig p={featured} t={t} lang={lang} />
-          </Reveal>
+          {featuredList.map((p, i) => (
+            <Reveal key={p.id} delay={i * 60} className="lg:col-span-12">
+              <ProjectCardBig p={p} t={t} lang={lang} />
+            </Reveal>
+          ))}
           {rest.map((p, i) => (
             <Reveal key={p.id} delay={i * 60} className="lg:col-span-6">
               <ProjectCard p={p} t={t} lang={lang} />
@@ -296,7 +299,7 @@ function Projects({ t, lang, layout, setLayout }) {
 // ---------- Big featured card (grid layout only) ----------
 function ProjectCardBig({ p, t, lang }) {
   return (
-    <a href={p.links.demo} className="proj-card group block">
+    <a href={projectHref(p)} className="proj-card group block">
       <div className="grid grid-cols-1 lg:grid-cols-2">
         <div className="proj-thumb lg:aspect-auto" style={{ minHeight: 360 }}>
           <ProjectThumb project={p} />
@@ -317,9 +320,11 @@ function ProjectCardBig({ p, t, lang }) {
               <span className="btn btn-primary">
                 {t.projects.view_demo} <Icon name="arrow-up-right" size={14} />
               </span>
-              <span className="btn btn-ghost">
-                <Icon name="github" size={14} /> {t.projects.view_code}
-              </span>
+              {!['elitmetrics', 'hivedata'].includes(p.id) && (
+                <span className="btn btn-ghost">
+                  <Icon name="github" size={14} /> {t.projects.view_code}
+                </span>
+              )}
             </div>
             <div className="sm:ml-auto">
               <div className="font-mono text-[24px] font-medium" style={{ color: 'var(--accent)' }}>{p.metric.value}</div>

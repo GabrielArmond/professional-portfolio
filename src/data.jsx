@@ -32,6 +32,7 @@ const STACK = {
     { name: 'Vercel', level: 'Expert', years: 3 },
     { name: 'Docker', level: 'Intermediate', years: 2 },
     { name: 'Storybook', level: 'Advanced', years: 2 },
+    { name: 'Turborepo', level: 'Intermediate', years: 1 },
   ],
 };
 
@@ -51,6 +52,22 @@ const PROJECTS = [
     links: { demo: 'https://elitmetrics.com', code: 'https://github.com/GabrielArmond' },
     metric: { value: '40+', label: { pt: 'KPIs rastreados', en: 'KPIs tracked' } },
     accent: 'indigo',
+  },
+  {
+    id: 'hivedata',
+    name: 'HIVE Data',
+    tag: { pt: 'Plataforma SaaS · Inteligência cadastral', en: 'SaaS · Cadastral intelligence' },
+    description: {
+      pt: 'Plataforma de inteligência cadastral que centraliza dados de pessoas, empresas, veículos e CNH em consultas em tempo real. Mais de 180 milhões de registros indexados, resposta sub-1,2s e conformidade LGPD.',
+      en: 'Cadastral intelligence platform consolidating individual, business, vehicle and driver license data into real-time queries. 180M+ indexed records, sub-1.2s response time and full LGPD compliance.',
+    },
+    stack: ['Next.js', 'React', 'NestJS', 'TypeScript', 'Prisma', 'PostgreSQL'],
+    featured: true,
+    role: { pt: 'Full Stack · Lead Frontend', en: 'Full Stack · Frontend lead' },
+    year: '2026 — Atualmente',
+    links: { demo: 'https://www.hivedatapp.com/', code: '#' },
+    metric: { value: '180M+', label: { pt: 'registros indexados', en: 'indexed records' } },
+    accent: 'teal',
   },
   {
     id: 'cubos-movies',
@@ -115,6 +132,16 @@ const PROJECTS = [
 ];
 
 const EXPERIENCE = [
+  {
+    company: 'HIVE Data',
+    role: { pt: 'Full Stack · Lead Frontend', en: 'Full Stack · Frontend Lead' },
+    period: { pt: '2026 — Atualmente', en: '2026 — Present' },
+    desc: {
+      pt: 'Construção da plataforma HIVE Data em monorepo Turborepo (Next.js 16 + React 19 + NestJS 11). Integração com Mercado Pago, autenticação JWT, ORM Prisma/PostgreSQL e deploy na Vercel.',
+      en: 'Building the HIVE Data platform in a Turborepo monorepo (Next.js 16 + React 19 + NestJS 11). Mercado Pago integration, JWT auth, Prisma/PostgreSQL ORM and Vercel deployment.',
+    },
+    tags: ['Next.js', 'NestJS', 'TypeScript', 'Prisma'],
+  },
   {
     company: 'AEVO Solar',
     role: { pt: 'Desenvolvedor Front End', en: 'Front End Developer' },
