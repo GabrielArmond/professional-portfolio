@@ -9,6 +9,7 @@ import { Stack } from './stack';
 import { Experience } from './experience';
 import { Projects } from './projects';
 import { GitHubSection } from './github';
+import { Testimonials } from './testimonials';
 import { Contact } from './contact';
 import { PortfolioTweaks } from './tweaks';
 
@@ -48,6 +49,7 @@ function App() {
           setLayout={(v) => setTweak('projectsLayout', v)}
         />
         <GitHubSection t={t} lang={tweaks.lang} />
+        <Testimonials t={t} lang={tweaks.lang} />
         <Contact t={t} lang={tweaks.lang} />
       </main>
       <PortfolioTweaks tweaks={tweaks} setTweak={setTweak} />

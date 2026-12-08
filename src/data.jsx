@@ -2,37 +2,44 @@
    data.jsx — projects, experience, stack, testimonials
    ============================================================ */
 
+// Years derived from the resume timeline (Far.me 07/2021 → today, 12/2026).
 const STACK = {
   Frontend: [
-    { name: 'React', level: 'Expert', years: 5 },
-    { name: 'Next.js', level: 'Expert', years: 4 },
+    { name: 'JavaScript', level: 'Expert', years: 5 },
     { name: 'TypeScript', level: 'Expert', years: 4 },
-    { name: 'Vue.js', level: 'Advanced', years: 3 },
-    { name: 'Nuxt.js', level: 'Advanced', years: 2 },
-    { name: 'TailwindCSS', level: 'Expert', years: 4 },
-    { name: 'JavaScript', level: 'Expert', years: 6 },
-    { name: 'Bootstrap', level: 'Advanced', years: 4 },
+    { name: 'React', level: 'Expert', years: 3 },
+    { name: 'Vue.js', level: 'Advanced', years: 4 },
+    { name: 'Next.js', level: 'Advanced', years: 2 },
+    { name: 'Nuxt.js', level: 'Intermediate', years: 2 },
+    { name: 'TailwindCSS', level: 'Advanced', years: 3 },
+    { name: 'shadcn/ui', level: 'Advanced', years: 2 },
+    { name: 'TanStack Query', level: 'Advanced', years: 2 },
+    { name: 'Zustand', level: 'Intermediate', years: 1 },
   ],
   Backend: [
     { name: 'Node.js', level: 'Advanced', years: 4 },
     { name: 'Express', level: 'Advanced', years: 3 },
-    { name: 'REST APIs', level: 'Expert', years: 5 },
-    { name: 'NestJS', level: 'Intermediate', years: 2 },
+    { name: 'REST APIs', level: 'Advanced', years: 4 },
+    { name: 'NestJS', level: 'Intermediate', years: 1 },
+    { name: 'Django', level: 'Intermediate', years: 1 },
+    { name: 'LLM APIs', level: 'Intermediate', years: 1 },
   ],
   Data: [
-    { name: 'Supabase', level: 'Advanced', years: 2 },
     { name: 'PostgreSQL', level: 'Advanced', years: 3 },
-    { name: 'Prisma', level: 'Advanced', years: 2 },
-    { name: 'Redis', level: 'Intermediate', years: 1 },
+    { name: 'Supabase', level: 'Advanced', years: 1 },
+    { name: 'Prisma', level: 'Intermediate', years: 2 },
+    { name: 'TimescaleDB', level: 'Intermediate', years: 1 },
+    { name: 'Firebase', level: 'Intermediate', years: 1 },
   ],
   Tools: [
-    { name: 'Vite', level: 'Expert', years: 3 },
-    { name: 'Git / GitHub', level: 'Expert', years: 6 },
-    { name: 'Figma', level: 'Advanced', years: 4 },
-    { name: 'Vercel', level: 'Expert', years: 3 },
+    { name: 'Git / GitHub', level: 'Expert', years: 5 },
+    { name: 'GitHub Actions', level: 'Intermediate', years: 2 },
+    { name: 'Vite', level: 'Advanced', years: 3 },
+    { name: 'Vercel', level: 'Advanced', years: 3 },
     { name: 'Docker', level: 'Intermediate', years: 2 },
-    { name: 'Storybook', level: 'Advanced', years: 2 },
-    { name: 'Turborepo', level: 'Intermediate', years: 1 },
+    { name: 'Vitest / Testing Library', level: 'Advanced', years: 2 },
+    { name: 'Playwright / Cypress', level: 'Intermediate', years: 2 },
+    { name: 'Claude Code', level: 'Advanced', years: 1 },
   ],
 };
 
@@ -40,34 +47,49 @@ const PROJECTS = [
   {
     id: 'elitmetrics',
     name: 'ELITMETRICS',
-    tag: { pt: 'Plataforma SaaS · Analytics esportivo', en: 'SaaS · Sports analytics' },
+    tag: { pt: 'SaaS multi-clube · Scouting de futebol', en: 'Multi-club SaaS · Football scouting' },
     description: {
-      pt: 'Plataforma de métricas e analytics para atletas de alto rendimento. Dashboard em tempo real, comparativos entre temporadas, relatórios PDF e visualizações interativas com mais de 40 KPIs.',
-      en: 'High-performance athlete analytics platform. Real-time dashboard, season comparisons, PDF reports and interactive visualizations across 40+ KPIs.',
+      pt: 'SaaS multi-clube de scouting e gestão de atletas de futebol. Supabase com Row Level Security e ~23 Edge Functions, assinaturas recorrentes com Stripe e Mercado Pago (Pix), IA com Groq (Llama 3.3) para classificar observações de scout e gerar relatórios, PWA com i18n PT/EN/ES.',
+      en: 'Multi-club SaaS for football scouting and athlete management. Supabase with Row Level Security and ~23 Edge Functions, recurring billing via Stripe and Mercado Pago (Pix), Groq (Llama 3.3) AI to classify scout notes and generate reports, PWA with PT/EN/ES i18n.',
     },
-    stack: ['Next.js', 'TypeScript', 'TailwindCSS', 'Supabase', 'PostgreSQL', 'Recharts'],
+    stack: ['React', 'TypeScript', 'TanStack Query', 'shadcn/ui', 'Supabase', 'Stripe'],
     featured: true,
-    role: { pt: 'Full Stack · Lead Frontend', en: 'Full Stack · Frontend lead' },
-    year: '2024 — 2026',
-    links: { demo: 'https://elitmetrics.com', code: 'https://github.com/GabrielArmond' },
-    metric: { value: '40+', label: { pt: 'KPIs rastreados', en: 'KPIs tracked' } },
+    role: { pt: 'Sócio · Full Stack', en: 'Co-founder · Full Stack' },
+    year: '04/2026 — Atualmente',
+    links: { demo: 'https://elitmetrics.com.br', code: 'https://github.com/GabrielArmond' },
+    metric: { value: '23', label: { pt: 'Edge Functions', en: 'Edge Functions' } },
     accent: 'indigo',
   },
   {
     id: 'hivedata',
     name: 'HIVE Data',
-    tag: { pt: 'Plataforma SaaS · Inteligência cadastral', en: 'SaaS · Cadastral intelligence' },
+    tag: { pt: 'Plataforma SaaS · Consulta de dados', en: 'SaaS · Data lookup' },
     description: {
-      pt: 'Plataforma de inteligência cadastral que centraliza dados de pessoas, empresas, veículos e CNH em consultas em tempo real. Mais de 180 milhões de registros indexados, resposta sub-1,2s e conformidade LGPD.',
-      en: 'Cadastral intelligence platform consolidating individual, business, vehicle and driver license data into real-time queries. 180M+ indexed records, sub-1.2s response time and full LGPD compliance.',
+      pt: 'SaaS de consultas de dados (CPF, CNPJ, veículos, CNH e KYC) com sistema de créditos. Monorepo Turborepo, autenticação JWT (Passport, argon2), pagamentos Mercado Pago com webhooks e job de reconciliação, e-mails com Resend e painel admin de monitoramento e preços.',
+      en: 'Data lookup SaaS (individuals, companies, vehicles, driver licenses and KYC) with a credit system. Turborepo monorepo, JWT auth (Passport, argon2), Mercado Pago payments with webhooks and a reconciliation job, Resend emails and an admin panel for monitoring and pricing.',
     },
-    stack: ['Next.js', 'React', 'NestJS', 'TypeScript', 'Prisma', 'PostgreSQL'],
+    stack: ['Next.js 16', 'NestJS 11', 'TypeScript', 'Prisma', 'PostgreSQL', 'Turborepo'],
     featured: true,
-    role: { pt: 'Full Stack · Lead Frontend', en: 'Full Stack · Frontend lead' },
-    year: '2026 — Atualmente',
+    role: { pt: 'Full Stack', en: 'Full Stack' },
+    year: '02/2026 — Atualmente',
     links: { demo: 'https://www.hivedatapp.com/', code: '#' },
-    metric: { value: '180M+', label: { pt: 'registros indexados', en: 'indexed records' } },
+    metric: { value: 'KYC', label: { pt: 'consultas com créditos', en: 'credit-based lookups' } },
     accent: 'teal',
+  },
+  {
+    id: 'autofix',
+    name: 'Autofix',
+    tag: { pt: 'Painel de e-commerce · Autopeças', en: 'E-commerce dashboard · Auto parts' },
+    description: {
+      pt: 'Painel de vendas, produtos, estoque e financeiro para loja de autopeças no Mercado Livre, Shopee e TikTok Shop, com automações por agentes de IA (Claude Code) para a rotina diária de vendas, anúncios e precificação.',
+      en: 'Sales, product, inventory and finance dashboard for an auto parts store on Mercado Livre, Shopee and TikTok Shop, with AI agent automations (Claude Code) for the daily sales, ads and pricing routine.',
+    },
+    stack: ['React 19', 'Tailwind', 'shadcn/ui', 'Zustand', 'Firebase', 'Claude Code'],
+    role: { pt: 'Full Stack', en: 'Full Stack' },
+    year: '2026',
+    links: { demo: '#', code: '#' },
+    metric: { value: '3', label: { pt: 'marketplaces integrados', en: 'marketplaces integrated' } },
+    accent: 'amber',
   },
   {
     id: 'cubos-movies',
@@ -133,104 +155,58 @@ const PROJECTS = [
 
 const EXPERIENCE = [
   {
-    company: 'HIVE Data',
-    role: { pt: 'Full Stack · Lead Frontend', en: 'Full Stack · Frontend Lead' },
-    period: { pt: '2026 — Atualmente', en: '2026 — Present' },
+    company: 'Freelancer e projetos próprios',
+    role: { pt: 'Desenvolvedor Full Stack', en: 'Full Stack Developer' },
+    period: { pt: 'Paralelo — Atualmente', en: 'Ongoing — Present' },
     desc: {
-      pt: 'Construção da plataforma HIVE Data em monorepo Turborepo (Next.js 16 + React 19 + NestJS 11). Integração com Mercado Pago, autenticação JWT, ORM Prisma/PostgreSQL e deploy na Vercel.',
-      en: 'Building the HIVE Data platform in a Turborepo monorepo (Next.js 16 + React 19 + NestJS 11). Mercado Pago integration, JWT auth, Prisma/PostgreSQL ORM and Vercel deployment.',
+      pt: 'ELITMETRICS (sócio, 04/2026 — atual): SaaS multi-clube de scouting de futebol com React, Supabase, Stripe/Mercado Pago e IA (Groq/Llama). HIVE Data (02/2026 — atual): SaaS de consulta de dados com Next.js 16 + NestJS 11, Prisma e Mercado Pago. Autofix: painel de e-commerce multi-marketplace com automações por agentes de IA. Comunicação direta com clientes, do escopo à entrega.',
+      en: 'ELITMETRICS (co-founder, Apr 2026 — present): multi-club football scouting SaaS with React, Supabase, Stripe/Mercado Pago and AI (Groq/Llama). HIVE Data (Feb 2026 — present): data lookup SaaS with Next.js 16 + NestJS 11, Prisma and Mercado Pago. Autofix: multi-marketplace e-commerce dashboard with AI agent automations. Direct client communication from scope to delivery.',
     },
-    tags: ['Next.js', 'NestJS', 'TypeScript', 'Prisma'],
+    tags: ['React', 'Next.js', 'NestJS', 'Supabase', 'Stripe', 'LLMs'],
   },
   {
     company: 'AEVO Solar',
-    role: { pt: 'Desenvolvedor Front End', en: 'Front End Developer' },
-    period: { pt: '06/2025 — Atualmente', en: 'Jun 2025 — Present' },
+    role: { pt: 'Desenvolvedor Frontend', en: 'Frontend Developer' },
+    period: { pt: '06/2025 — 10/2026', en: 'Jun 2025 — Oct 2026' },
     desc: {
-      pt: 'Desenvolvimento de interfaces modernas e responsivas com React JS. Criação de componentes reutilizáveis, otimização de performance e participação ativa em ritos ágeis.',
-      en: 'Building modern responsive interfaces with React JS. Reusable component library, performance optimization and active involvement in agile ceremonies.',
+      pt: 'Plataforma de monitoramento de usinas solares com React 19, TypeScript, Vite, TanStack Query e shadcn/ui: dashboards, gráficos de séries temporais e mapas com Leaflet, autenticação, rotas protegidas e controle de permissões. Manutenção do backend em Django, PostgreSQL e TimescaleDB, testes com Vitest e Testing Library e CI/CD com GitHub Actions.',
+      en: 'Solar plant monitoring platform with React 19, TypeScript, Vite, TanStack Query and shadcn/ui: dashboards, time-series charts and Leaflet maps, authentication, protected routes and permission control. Backend maintenance in Django, PostgreSQL and TimescaleDB, testing with Vitest and Testing Library, and CI/CD with GitHub Actions.',
     },
-    tags: ['React', 'JavaScript', 'Performance', 'Agile'],
-  },
-  {
-    company: 'ELITMETRICS',
-    role: { pt: 'Full Stack · Lead Frontend', en: 'Full Stack · Frontend Lead' },
-    period: { pt: '2026 — Atualmente', en: '2026 — Present' },
-    desc: {
-      pt: 'Plataforma SaaS de analytics esportivo. Arquitetura Next.js + Supabase, design system próprio e integrações com APIs de dados em tempo real.',
-      en: 'Sports analytics SaaS platform. Next.js + Supabase architecture, in-house design system and real-time data integrations.',
-    },
-    tags: ['Next.js', 'TypeScript', 'Supabase', 'Design System'],
+    tags: ['React 19', 'TypeScript', 'TanStack Query', 'Django', 'TimescaleDB'],
   },
   {
     company: 'Far.me Farmacoterapia Otimizada',
     role: { pt: 'Desenvolvedor Full Stack', en: 'Full Stack Developer' },
-    period: { pt: '01/2023 — 02/2025', en: 'Jan 2023 — Feb 2025' },
+    period: { pt: '01/2023 — 03/2025', en: 'Jan 2023 — Mar 2025' },
     desc: {
-      pt: 'Desenvolvimento frontend com Vue.js, TypeScript e JavaScript e backend com Node.js. Resolução de incidentes em produção, implementação de testes automatizados e apoio técnico a devs júnior.',
-      en: 'Frontend with Vue.js, TypeScript and JavaScript; backend with Node.js. Production incident resolution, automated testing and technical mentoring of junior developers.',
+      pt: 'Frontend com Vue.js, TypeScript e JavaScript e backend com Node.js. Resolução de incidentes complexos em produção, sustentação com foco em disponibilidade e performance, testes automatizados, evolução de sistemas legados e apoio técnico a devs júnior.',
+      en: 'Frontend with Vue.js, TypeScript and JavaScript; backend with Node.js. Complex production incident resolution, availability- and performance-focused maintenance, automated testing, legacy system evolution and mentoring junior developers.',
     },
-    tags: ['Vue.js', 'TypeScript', 'Node.js', 'JavaScript'],
+    tags: ['Vue.js', 'TypeScript', 'Node.js', 'Testing'],
   },
   {
-    company: 'Freelancer / Consultor',
-    role: { pt: 'Desenvolvedor Full Stack', en: 'Full Stack Developer' },
-    period: { pt: '2023 — Atualmente', en: '2023 — Present' },
+    company: 'Far.me Farmacoterapia Otimizada',
+    role: { pt: 'Estágio de Suporte / Desenvolvimento', en: 'Support / Development Intern' },
+    period: { pt: '07/2021 — 01/2023', en: 'Jul 2021 — Jan 2023' },
     desc: {
-      pt: 'Construção de dashboards, sistemas administrativos e plataformas digitais para clientes. Foco em performance, UI sofisticada e arquitetura escalável.',
-      en: 'Built dashboards, admin systems and digital platforms for clients. Focus on performance, sophisticated UI and scalable architecture.',
+      pt: 'Suporte técnico de TI, desenvolvimento frontend com Vue.js, investigação e documentação de bugs e incidentes, e implementação de melhorias junto ao time de desenvolvimento.',
+      en: 'IT support, frontend development with Vue.js, bug and incident investigation and documentation, and shipping improvements alongside the dev team.',
     },
-    tags: ['React', 'Vue.js', 'Node.js', 'TailwindCSS'],
+    tags: ['Vue.js', 'Support', 'Debugging'],
   },
-];
-
-const LANG_BARS = [
-  { name: 'TypeScript', pct: 38, color: '#3178c6' },
-  { name: 'JavaScript', pct: 26, color: '#f1e05a' },
-  { name: 'Vue', pct: 14, color: '#41b883' },
-  { name: 'CSS', pct: 11, color: '#563d7c' },
-  { name: 'HTML', pct: 7, color: '#e34c26' },
-  { name: 'Other', pct: 4, color: '#a1a1aa' },
-];
-
-const PINNED_REPOS = [
-  { name: 'elitmetrics-web', desc: { pt: 'App principal — Next 14 + Supabase + RSC', en: 'Main app — Next 14 + Supabase + RSC' }, lang: 'TypeScript', stars: 142, forks: 24 },
-  { name: 'lumen-ui', desc: { pt: 'Lib de componentes React acessíveis', en: 'Accessible React component lib' }, lang: 'TypeScript', stars: 318, forks: 41 },
-  { name: 'fluxo-finance', desc: { pt: 'Dashboard financeiro para PMEs', en: 'SMB finance dashboard' }, lang: 'TypeScript', stars: 87, forks: 11 },
-  { name: 'orbita-cms', desc: { pt: 'CMS headless em Nuxt + GraphQL', en: 'Headless CMS in Nuxt + GraphQL' }, lang: 'Vue', stars: 64, forks: 9 },
 ];
 
 const TESTIMONIALS = [
   {
-    name: 'Mariana Costa',
-    role: { pt: 'Product Manager — SaaS B2B', en: 'Product Manager — B2B SaaS' },
-    quote: {
-      pt: 'O Gabriel é raro: domina o frontend como especialista, mas pensa como produto. Entrega rápido, com qualidade, e levanta as perguntas certas antes do código.',
-      en: 'Gabriel is rare: a true frontend specialist who thinks like a PM. Ships fast, with quality, and asks the right questions before any line of code.',
+    name: 'Tulio Henrique',
+    role: {
+      pt: 'Desenvolvedor Full Stack · trabalhou na mesma equipe',
+      en: 'Full Stack Developer · worked on the same team',
     },
-  },
-  {
-    name: 'Lucas Andrade',
-    role: { pt: 'Tech Lead', en: 'Tech Lead' },
+    source: 'https://www.linkedin.com/in/gabrielarmond/details/recommendations/',
     quote: {
-      pt: 'Refatorou o nosso design system inteiro em duas sprints. Componentes consistentes, documentação impecável e zero regressão em produção.',
-      en: 'Refactored our entire design system in two sprints. Consistent components, immaculate docs and zero regressions in production.',
-    },
-  },
-  {
-    name: 'Renata Oliveira',
-    role: { pt: 'UX Lead', en: 'UX Lead' },
-    quote: {
-      pt: 'A melhor parceria de dev/design que tive. Ele entende espaçamento, hierarquia e microinterações — e ainda discute trade-offs de implementação como adulto.',
-      en: 'The best dev/design pairing I\'ve had. He gets spacing, hierarchy and microinteractions — and discusses implementation trade-offs like an adult.',
-    },
-  },
-  {
-    name: 'Pedro Henrique',
-    role: { pt: 'Engenheiro de Software', en: 'Software Engineer' },
-    quote: {
-      pt: 'Aprendizado contínuo é a marca dele. Em três meses estava ensinando o time arquitetura de RSC e shipping pattern de Next 14.',
-      en: 'Constant learning is his signature. Within three months he was teaching the team RSC architecture and Next 14 shipping patterns.',
+      pt: 'Tive o prazer de trabalhar com Gabriel Armond, e mesmo com um pouco menos de tempo de experiência no mercado, ele sempre demonstrou um nível técnico equivalente ao de colegas muito mais experientes. Sua capacidade de aprendizado é realmente admirável, ele assimila conceitos rapidamente, o que se reflete diretamente na qualidade do seu código e nas soluções que propõe. Além do lado técnico, destaco o quanto ele é solícito e colaborativo. Sempre muito disponível para ajudar o time, responde com agilidade e está interessado em contribuir para o crescimento coletivo. Trocamos muitos aprendizados ao longo do tempo em que trabalhamos juntos, e sou muito grato por isso. Sem dúvidas, é um profissional que agrega muito em qualquer equipe, tanto pelo conhecimento quanto pela postura colaborativa.',
+      en: 'I had the pleasure of working with Gabriel Armond, and even with a bit less time in the industry, he always showed a technical level on par with far more experienced colleagues. His ability to learn is truly admirable: he picks up concepts quickly, which shows directly in the quality of his code and the solutions he proposes. Beyond the technical side, I want to highlight how helpful and collaborative he is. Always available to help the team, quick to respond and invested in everyone\'s growth. We shared a lot of learning while working together, and I\'m very grateful for that. Without a doubt, he adds a lot to any team, both for his knowledge and his collaborative attitude.',
     },
   },
 ];

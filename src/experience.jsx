@@ -23,8 +23,8 @@ function Experience({ t, lang }) {
               <div className="eyebrow">{t.exp.present}</div>
               <div className="mt-2 text-[15px]" style={{ color: 'var(--text-muted)', lineHeight: 1.6 }}>
                 {lang === 'pt'
-                  ? 'Trabalhando full-time em produto SaaS de analytics e disponível para colaborações pontuais.'
-                  : 'Full-time on a SaaS analytics product and open to occasional collaborations.'}
+                  ? 'Disponível para uma nova posição full-time. Em paralelo, desenvolvo a ELITMETRICS (como sócio) e a HIVE Data.'
+                  : 'Available for a new full-time role. Meanwhile, building ELITMETRICS (as co-founder) and HIVE Data.'}
               </div>
             </div>
           </Reveal>

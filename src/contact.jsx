@@ -89,7 +89,7 @@ function Contact({ t, lang }) {
               </button>
 
               <a
-                href="https://br.linkedin.com/in/gabriel-armond-lopes-guerra-265227186"
+                href="https://www.linkedin.com/in/gabrielarmond"
                 target="_blank" rel="noreferrer"
                 className="group flex items-center justify-between p-4 rounded-2xl transition-all"
                 style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
@@ -238,7 +238,7 @@ function Footer({ t, lang }) {
       <div className="flex items-center gap-3">
         <span className="text-[12px] font-mono" style={{ color: 'var(--text-dim)' }}>© 2026 · {t.footer.rights}</span>
         <a href="https://github.com/GabrielArmond" target="_blank" rel="noreferrer" className="btn-icon" style={{ height: 34, width: 34 }} aria-label="GitHub"><Icon name="github" size={14} /></a>
-        <a href="https://br.linkedin.com/in/gabriel-armond-lopes-guerra-265227186" target="_blank" rel="noreferrer" className="btn-icon" style={{ height: 34, width: 34 }} aria-label="LinkedIn"><Icon name="linkedin" size={14} /></a>
+        <a href="https://www.linkedin.com/in/gabrielarmond" target="_blank" rel="noreferrer" className="btn-icon" style={{ height: 34, width: 34 }} aria-label="LinkedIn"><Icon name="linkedin" size={14} /></a>
       </div>
     </footer>
   );

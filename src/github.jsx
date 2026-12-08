@@ -20,28 +20,7 @@ const LANG_COLORS = {
   Dart: '#00B4AB',
 };
 
-function mulberry32(a) {
-  return function () {
-    a |= 0; a = a + 0x6D2B79F5 | 0;
-    let t = a;
-    t = Math.imul(t ^ t >>> 15, t | 1);
-    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-
-function ContribHeatmap() {
-  const grid = useMemo(() => {
-    const rng = mulberry32(42);
-    return Array.from({ length: 52 }, (_, w) =>
-      Array.from({ length: 7 }, (_, d) => {
-        const base = (w / 51) * 0.6 + (d < 5 ? 0.4 : 0.1);
-        const r = rng();
-        return Math.min(4, Math.floor((base + r * 0.6) * 4));
-      })
-    );
-  }, []);
-
+function ContribHeatmap({ weeks }) {
   function level(v) {
     if (v === 0) return 'rgba(255,255,255,0.04)';
     if (v === 1) return 'color-mix(in oklch, var(--accent) 25%, transparent)';
@@ -53,20 +32,60 @@ function ContribHeatmap() {
   return (
     <div className="overflow-hidden" style={{ maskImage: 'linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent)' }}>
       <div className="grid grid-flow-col grid-rows-7 gap-[3px]" style={{ width: 'fit-content' }}>
-        {grid.flatMap((week, wi) =>
-          week.map((v, di) => (
+        {weeks.flatMap((week, wi) =>
+          week.map((day, di) => (
             <div
               key={`${wi}-${di}`}
+              title={day ? `${day.date}: ${day.count}` : undefined}
               style={{
                 width: 12, height: 12, borderRadius: 3,
-                background: level(v),
-                border: '1px solid rgba(255,255,255,0.04)',
+                background: day ? level(day.level) : 'transparent',
+                border: day ? '1px solid rgba(255,255,255,0.04)' : 'none',
               }}
             />
           ))
         )}
       </div>
     </div>
+  );
+}
+
+// Group daily contributions into Sunday-first weeks (null = padding before the first day).
+function toWeeks(days) {
+  if (!days.length) return [];
+  const pad = new Date(days[0].date + 'T00:00:00').getDay();
+  const cells = [...Array(pad).fill(null), ...days];
+  const weeks = [];
+  for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+  return weeks;
+}
+
+function RepoCard({ repo }) {
+  return (
+    <a
+      href={repo.html_url}
+      target="_blank"
+      rel="noreferrer"
+      className="glass p-4 flex flex-col gap-2 h-full"
+      style={{ borderRadius: 14 }}
+    >
+      <div className="flex items-center gap-2 text-[14px] font-medium" style={{ color: 'var(--text)' }}>
+        <Icon name="github" size={13} />
+        <span className="truncate">{repo.name}</span>
+      </div>
+      {repo.description ? (
+        <p className="text-[12.5px]" style={{ color: 'var(--text-muted)', lineHeight: 1.5 }}>{repo.description}</p>
+      ) : null}
+      <div className="mt-auto flex items-center gap-4 text-[12px]" style={{ color: 'var(--text-dim)' }}>
+        {repo.language ? (
+          <span className="flex items-center gap-1.5">
+            <span className="inline-block w-2 h-2 rounded-full" style={{ background: LANG_COLORS[repo.language] || '#a1a1aa' }} />
+            {repo.language}
+          </span>
+        ) : null}
+        <span>★ {repo.stargazers_count}</span>
+      </div>
+    </a>
   );
 }
 
@@ -88,6 +107,7 @@ function GitHubSection({ t, lang }) {
   const [user, setUser] = useState(null);
   const [repos, setRepos] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [contrib, setContrib] = useState(null);
 
   useEffect(() => {
     async function fetchData() {
@@ -107,7 +127,23 @@ function GitHubSection({ t, lang }) {
       }
     }
     fetchData();
+
+    fetch(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && Array.isArray(d.contributions)) {
+          setContrib({ total: d.total?.lastYear ?? 0, weeks: toWeeks(d.contributions) });
+        }
+      })
+      .catch(() => {});
   }, []);
+
+  const recentRepos = useMemo(() => (
+    repos
+      .filter((r) => !r.fork && r.name !== USERNAME)
+      .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
+      .slice(0, 4)
+  ), [repos]);
 
   const { stars, langBars } = useMemo(() => {
     if (!repos.length) return { stars: 0, langBars: [] };
@@ -181,13 +217,14 @@ function GitHubSection({ t, lang }) {
         </div>
 
         <div className="lg:col-span-7">
+          {contrib && (
           <Reveal delay={100}>
             <div className="glass-strong p-5 sm:p-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <div className="eyebrow">@{USERNAME}</div>
                   <div className="text-[15px] font-medium mt-0.5" style={{ color: 'var(--text)' }}>
-                    {lang === 'pt' ? 'Contribuições — último ano' : 'Contributions — last year'}
+                    {contrib.total} {t.github.contribs}
                   </div>
                 </div>
                 <div className="hidden sm:flex items-center gap-2 text-[11px]" style={{ color: 'var(--text-dim)' }}>
@@ -201,9 +238,10 @@ function GitHubSection({ t, lang }) {
                   <span>{lang === 'pt' ? 'mais' : 'more'}</span>
                 </div>
               </div>
-              <ContribHeatmap />
+              <ContribHeatmap weeks={contrib.weeks} />
             </div>
           </Reveal>
+          )}
 
           {!loading && langBars.length > 0 && (
             <Reveal delay={160}>
@@ -222,6 +260,17 @@ function GitHubSection({ t, lang }) {
                       <span className="font-mono" style={{ color: 'var(--text-dim)' }}>{l.pct}%</span>
                     </div>
                   ))}
+                </div>
+              </div>
+            </Reveal>
+          )}
+
+          {!loading && recentRepos.length > 0 && (
+            <Reveal delay={200}>
+              <div className="mt-4">
+                <div className="eyebrow mb-3">{t.github.pinned}</div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {recentRepos.map((r) => <RepoCard key={r.id} repo={r} />)}
                 </div>
               </div>
             </Reveal>

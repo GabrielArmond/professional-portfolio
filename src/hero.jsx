@@ -271,7 +271,7 @@ function Hero({ t, lang }) {
                   <a href="https://github.com/GabrielArmond" target="_blank" rel="noreferrer" className="btn-icon" aria-label="GitHub">
                     <Icon name="github" size={16} />
                   </a>
-                  <a href="https://br.linkedin.com/in/gabriel-armond-lopes-guerra-265227186" target="_blank" rel="noreferrer" className="btn-icon" aria-label="LinkedIn">
+                  <a href="https://www.linkedin.com/in/gabrielarmond" target="_blank" rel="noreferrer" className="btn-icon" aria-label="LinkedIn">
                     <Icon name="linkedin" size={16} />
                   </a>
                 </div>
@@ -356,7 +356,7 @@ function Hero({ t, lang }) {
           <div className="marquee text-[14px] font-mono uppercase tracking-widest" style={{ color: 'var(--text-dim)' }}>
             {[...Array(2)].map((_, k) => (
               <div key={k} className="flex items-center gap-12 pr-12">
-                {['React', 'Next.js', 'TypeScript', 'TailwindCSS', 'Vue.js', 'Nuxt', 'Node.js', 'Supabase', 'Vite', 'PostgreSQL', 'Prisma', 'Storybook'].map((tech) => (
+                {['React', 'Next.js', 'TypeScript', 'TailwindCSS', 'Vue.js', 'Node.js', 'NestJS', 'Django', 'Supabase', 'PostgreSQL', 'Prisma', 'TanStack Query', 'LLMs'].map((tech) => (
                   <span key={tech} className="flex items-center gap-2">
                     <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ background: 'var(--accent)' }} />
                     {tech}

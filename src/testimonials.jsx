@@ -23,7 +23,7 @@ function Testimonials({ t, lang }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className={`grid grid-cols-1 gap-4 ${TESTIMONIALS.length > 1 ? 'md:grid-cols-2' : 'max-w-[52rem]'}`}>
         {TESTIMONIALS.map((quote, i) => (
           <Reveal key={i} delay={i * 70}>
             <figure
@@ -49,6 +49,11 @@ function Testimonials({ t, lang }) {
                   <div className="text-[14px] font-medium" style={{ color: 'var(--text)' }}>{quote.name}</div>
                   <div className="text-[12px]" style={{ color: 'var(--text-muted)' }}>{quote.role[lang]}</div>
                 </div>
+                {quote.source ? (
+                  <a href={quote.source} target="_blank" rel="noreferrer" className="ml-auto text-[12px]" style={{ color: 'var(--accent)' }}>
+                    LinkedIn ↗
+                  </a>
+                ) : null}
               </figcaption>
             </figure>
           </Reveal>
